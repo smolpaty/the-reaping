@@ -2,7 +2,8 @@
 (function(){
 var root=document.documentElement;
 var tbtn=document.getElementById('theme-btn');
-function label(){tbtn.setAttribute('aria-label',root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode');}
+//12022026 start pat Patrick Sacramento
+function label(){var lt=root.dataset.theme==='light';tbtn.setAttribute('aria-label',lt?'Switch to dark mode':'Switch to light mode');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',lt?'#f3ecdf':'#000000');}
 label();
 tbtn.addEventListener('click',function(){
 var next=root.dataset.theme==='light'?'dark':'light';
