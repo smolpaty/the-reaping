@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Reaping | Patrick Sacramento</title>
 <meta name="description" content="A computer science journey from first year to OJT.">
+<link rel="canonical" href="https://the-reaping.netlify.app/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Reaping | Patrick Sacramento">
@@ -13,7 +14,7 @@
 <meta property="og:url" content="https://the-reaping.netlify.app/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;if(localStorage.getItem("fx")==="off")d.dataset.fx="off"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syncopate:wght@700&display=swap">
@@ -40,11 +41,11 @@
 <main id="main">
 <!--12012026 start pat Patrick Sacramento hero-->
 <section class="hero">
-<svg class="hexo" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><polygon points="100,6 181,53 181,147 100,194 19,147 19,53" fill="none" stroke="currentColor" stroke-width="0.6"/></svg>
+<svg class="hexo" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><polygon pathLength="1" points="100,6 181,53 181,147 100,194 19,147 19,53" fill="none" stroke="currentColor" stroke-width="0.6"/></svg>
 <div class="hero-in">
 <p class="side">A blog about my computer science journey, from first year to my internship.</p>
 <h1 class="wordmark">THE REAPING</h1>
-<a class="round cue" href="#district-1">Begin</a>
+<div class="begin"><a class="round cue" href="#district-1">Begin</a><span class="hint" aria-hidden="true">Start here</span></div>
 </div>
 <span class="scrollcue" aria-hidden="true"></span>
 <span class="corner l">SE1 / 2026</span><span class="corner r">Patrick Sacramento</span>
@@ -59,7 +60,7 @@
 <p>Java, object-oriented programming and the basics of HTML, CSS and JavaScript.</p>
 <a class="round pulse" href="posts/year1.html">Read the file</a>
 </div>
-<span class="num" aria-hidden="true">1</span>
+<span class="num reveal" aria-hidden="true">1</span>
 </section>
 <!--12012026 start pat Patrick Sacramento district 2-->
 <section class="district flip" id="district-2">
@@ -69,7 +70,7 @@
 <p>C, Visual Basic, data structures, Python, MySQL, networking and operating systems.</p>
 <a class="round pulse" href="posts/year2.html">Read the file</a>
 </div>
-<span class="num" aria-hidden="true">2</span>
+<span class="num reveal" aria-hidden="true">2</span>
 </section>
 <!--12012026 start pat Patrick Sacramento district 3-->
 <section class="district" id="district-3">
@@ -79,7 +80,7 @@
 <p>PHP, Laravel and Tailwind CSS, learned mostly on my own.</p>
 <a class="round pulse" href="posts/year3.html">Read the file</a>
 </div>
-<span class="num" aria-hidden="true">3</span>
+<span class="num reveal" aria-hidden="true">3</span>
 </section>
 <!--12012026 start pat Patrick Sacramento district 4-->
 <section class="district flip" id="district-4">
@@ -89,7 +90,7 @@
 <p>Larger practice builds with Laravel, MySQL and Tailwind to prepare for OJT.</p>
 <a class="round pulse" href="posts/year4.html">Read the file</a>
 </div>
-<span class="num" aria-hidden="true">4</span>
+<span class="num reveal" aria-hidden="true">4</span>
 </section>
 <!--12012026 start pat Patrick Sacramento district A-->
 <section class="district" id="district-5">
@@ -97,9 +98,10 @@
 <p class="tag">The Arena / OJT</p>
 <h2>The Arena</h2>
 <p>Five hundred hours of real work at Helpline Management Corp.: setup, the Financial Report and the Booking System.</p>
-<p class="stat"><b data-count="503">503</b> hours served</p><a class="round pulse" href="posts/ojt1.html">Read the file</a>
+<ul class="facts"><li><b data-count="503">503</b><span>hours served</span></li><li><b data-count="15">15</b><span>weeks</span></li><li><b data-count="4">4</b><span>user roles</span></li><li><b data-count="2">2</b><span>systems built</span></li></ul>
+<a class="round pulse" href="posts/ojt1.html">Read the file</a>
 </div>
-<span class="num" aria-hidden="true">A</span>
+<span class="num reveal" aria-hidden="true">A</span>
 </section>
 <!--12012026 start pat Patrick Sacramento end-->
 <section class="district end">
@@ -113,7 +115,7 @@
 <!--12012026 start pat Patrick Sacramento footer-->
 <footer>
 <span>2026 Patrick Sacramento / BS Computer Science</span>
-<div><a href="https://github.com/smolpaty">GitHub</a><a href="contact.html">Contact</a></div>
+<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="https://github.com/smolpaty">GitHub</a><a href="contact.html">Contact</a></div>
 </footer>
 <button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
