@@ -1,9 +1,10 @@
 //12012026 start pat Patrick Sacramento
 (function(){
-document.documentElement.classList.add('js');
+var root=document.documentElement;
+root.classList.add('js');
 var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 var seen='IntersectionObserver' in window;
-var items=document.querySelectorAll('.reveal');
+var items=document.querySelectorAll('.reveal,.map');
 if(seen){
 var io=new IntersectionObserver(function(list){
 list.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
@@ -30,6 +31,19 @@ if(p<1)requestAnimationFrame(step);
 co.observe(el);
 });
 //12012026 start pat Patrick Sacramento
+var rail=document.querySelectorAll('.rail a');
+if(rail.length&&seen){
+var so=new IntersectionObserver(function(list){
+list.forEach(function(en){
+if(!en.isIntersecting)return;
+rail.forEach(function(a){
+if(en.target.id&&a.getAttribute('href')==='#'+en.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+});
+});
+},{threshold:0.5});
+document.querySelectorAll('.hero,.district').forEach(function(s){so.observe(s);});
+}
+//12012026 start pat Patrick Sacramento
 var bar=document.getElementById('progress');
 var post=document.querySelector('.post');
 if(bar&&post){
@@ -42,16 +56,27 @@ bar.style.transform='scaleX('+(h>0?Math.min(window.scrollY/h,1):0)+')';
 },{passive:true});
 }
 //12012026 start pat Patrick Sacramento
-var rail=document.querySelectorAll('.rail a');
-if(rail.length&&seen){
-var so=new IntersectionObserver(function(list){
-list.forEach(function(en){
-if(!en.isIntersecting)return;
-rail.forEach(function(a){
-if(en.target.id&&a.getAttribute('href')==='#'+en.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+var mag=document.querySelector('.cue');
+if(mag&&!calm){
+window.addEventListener('pointermove',function(e){
+if(e.pointerType==='touch'||root.dataset.fx==='off')return;
+var b=mag.getBoundingClientRect();
+var dx=e.clientX-(b.left+b.width/2);
+var dy=e.clientY-(b.top+b.height/2);
+mag.style.transform=Math.hypot(dx,dy)<150?'translate('+dx*0.25+'px,'+dy*0.25+'px)':'';
+},{passive:true});
+}
+//12012026 start pat Patrick Sacramento
+if(!calm){
+document.querySelectorAll('.card').forEach(function(c){
+c.addEventListener('pointermove',function(e){
+if(e.pointerType==='touch'||root.dataset.fx==='off')return;
+var b=c.getBoundingClientRect();
+var x=(e.clientX-b.left)/b.width-0.5;
+var y=(e.clientY-b.top)/b.height-0.5;
+c.style.transform='perspective(800px) rotateX('+(-y*6)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)';
 });
+c.addEventListener('pointerleave',function(){c.style.transform='';});
 });
-},{threshold:0.5});
-document.querySelectorAll('.hero,.district').forEach(function(s){so.observe(s);});
 }
 })();

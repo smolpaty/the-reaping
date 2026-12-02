@@ -79,7 +79,7 @@ ctx.stroke();
 if(busy||rings.length||sweep||glow)requestAnimationFrame(frame);else running=false;
 }
 function wake(){
-if(running)return;
+if(running||root.dataset.fx==='off')return;
 running=true;
 last=performance.now();
 requestAnimationFrame(frame);
@@ -88,7 +88,7 @@ colors();
 size();
 wake();
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();wake();},150);});
-new MutationObserver(function(){colors();wake();}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+new MutationObserver(function(){colors();wake();}).observe(root,{attributes:true,attributeFilter:['data-theme','data-fx']});
 if(!calm){
 window.addEventListener('pointermove',function(e){
 if(e.pointerType==='touch')return;
