@@ -16,7 +16,9 @@
 <meta property="og:image:alt" content="The Reaping, a computer science journey blog by Patrick Sacramento">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;if(localStorage.getItem("fx")==="off")d.dataset.fx="off"}catch(e){}</script>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!--12022026 start pat Patrick Sacramento--><script>document.documentElement.classList.add("js")</script>
+<script>try{if(localStorage.getItem("fx")==="off")document.documentElement.dataset.fx="off"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syncopate:wght@700&display=swap">
@@ -35,7 +37,6 @@
 <button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg></button>
 <!--12022026 start pat Patrick Sacramento topnav--><nav class="topnav" aria-label="Site"><a href="../index.html">Home</a><a href="../journey.html">Journey</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
 <a class="brand" href="../index.html"><svg width="18" height="22" viewBox="0 0 28 34" aria-hidden="true" focusable="false"><path d="M14 0C16 8 24 12 24 21a10 10 0 0 1-20 0c0-5 3-7 5-10 1 3 2 4 4 4C13 10 12 5 14 0Z" fill="#ff6a1a"/></svg>THE REAPING</a>
-<button class="icon-btn" id="theme-btn" aria-label="Switch to light mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
 <button class="icon-btn close" id="menu-close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -44,28 +45,34 @@
 <main id="main">
 <!--12012026 start pat Patrick Sacramento post-->
 <div class="progress" id="progress" aria-hidden="true"></div>
-<article class="post">
-<a class="pg back" href="../journey.html"><span>Back to the files</span></a>
-<div class="panel"><!--12022026 start pat Patrick Sacramento numeral--><span class="pnum" aria-hidden="true">4</span>
-<p class="tag">District 4 / Year 4</p>
+<article class="post file">
+<!--12022026 start pat Patrick Sacramento top buttons--><div class="topbtns"><a class="pg back" id="back" href="../journey.html"><span>Back</span></a><a class="pg back" href="../journey.html"><span>Go to Journey</span></a></div>
+<!--12022026 start pat Patrick Sacramento band--><div class="band"><div class="bandtxt"><p class="tag">District 4 / Year 4</p>
 <h1>Sharpening the Craft</h1>
 <p class="meta" id="readtime"></p>
+<!--12022026 start pat Patrick Sacramento tools--><ul class="tools" aria-label="Tools"><li>Laravel</li><li>MySQL</li><li>Tailwind CSS</li></ul></div><span class="pnum" aria-hidden="true">4</span></div>
+<!--12022026 start pat Patrick Sacramento position--><nav class="map mini" aria-label="Where this file sits"><a class="node" href="year1.html" aria-label="Year 1"><div class="hex"><b>1</b></div></a><a class="node" href="year2.html" aria-label="Year 2"><div class="hex"><b>2</b></div></a><a class="node" href="year3.html" aria-label="Year 3"><div class="hex"><b>3</b></div></a><a class="node" aria-current="page" href="year4.html" aria-label="Year 4"><div class="hex"><b>4</b></div></a><a class="node" href="ojt1.html" aria-label="The Arena"><div class="hex"><b>A</b></div></a></nav>
+<div class="panel">
 <section class="reveal">
 <h2>Subjects</h2>
 <p>Laravel, MySQL and Tailwind CSS, with a focus on getting ready for my internship.</p>
 </section>
 <section class="reveal">
 <h2>Projects</h2>
-<p>Larger practice builds with Laravel, MySQL and Tailwind.</p>
+<p>Class work focused on getting ready for the internship. I learned CRUD with MySQL during OJT.</p>
 </section>
-<section class="reveal">
+<!--12022026 start pat Patrick Sacramento duo--><div class="duo">
+<section class="reveal ch">
 <h2>Challenges</h2>
-<p>Organizing a bigger project.</p>
+<p>Feeling ready for real work without having built a full project yet.</p>
 </section>
-<section class="reveal">
+<section class="reveal ls">
 <h2>Lessons learned</h2>
-<p>A clear folder structure and small steps.</p>
+<p>Real projects teach more than practice does, so start early.</p>
 </section>
+</div>
+<!--12022026 start pat Patrick Sacramento later-->
+<section class="reveal"><h2>Used later</h2><p>My first full projects, the Financial Report and the Booking System, came during OJT.</p></section>
 </div>
 <nav class="pager" aria-label="More files"><a class="pg prev" href="year3.html"><small>Previous file</small><span>Building for the Web</span></a><a class="pg next" href="ojt1.html"><small>Next file</small><span>Entering the Arena</span></a></nav>
 </article>
@@ -73,7 +80,7 @@
 <!--12012026 start pat Patrick Sacramento footer-->
 <footer>
 <!--12022026 start pat Patrick Sacramento footer links--><span>&copy; 2026 Patrick Sacramento / BS Computer Science</span>
-<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="../journey.html">Journey</a><a href="../about.html">About</a><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
+<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
 </footer>
 <button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
