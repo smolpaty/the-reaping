@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First Steps in Java | The Reaping</title>
 <meta name="description" content="Java, object-oriented programming and the basics of HTML, CSS and JavaScript.">
+<link rel="canonical" href="https://the-reaping.netlify.app/posts/year1.html">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="First Steps in Java | The Reaping">
@@ -13,7 +14,7 @@
 <meta property="og:url" content="https://the-reaping.netlify.app/posts/year1.html">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;if(localStorage.getItem("fx")==="off")d.dataset.fx="off"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syncopate:wght@700&display=swap">
@@ -41,7 +42,8 @@
 <!--12012026 start pat Patrick Sacramento post-->
 <div class="progress" id="progress" aria-hidden="true"></div>
 <article class="post">
-<a class="back" href="../journey.html">Back to the files</a>
+<a class="pg back" href="../journey.html"><span>Back to the files</span></a>
+<div class="panel">
 <p class="tag">District 1 / Year 1</p>
 <h1>First Steps in Java</h1>
 <p class="meta" id="readtime"></p>
@@ -61,13 +63,14 @@
 <h2>Lessons learned</h2>
 <p>Practice a little every day. Debugging is part of coding.</p>
 </section>
+</div>
 <nav class="pager" aria-label="More files"><a class="pg next" href="year2.html"><small>Next file</small><span>Thinking Like a Programmer</span></a></nav>
 </article>
 </main>
 <!--12012026 start pat Patrick Sacramento footer-->
 <footer>
 <span>2026 Patrick Sacramento / BS Computer Science</span>
-<div><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
+<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
 </footer>
 <button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
