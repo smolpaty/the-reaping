@@ -7,7 +7,8 @@ var seen='IntersectionObserver' in window;
 var items=document.querySelectorAll('.reveal,.map');
 if(seen){
 var io=new IntersectionObserver(function(list){
-list.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+var k=0;
+list.forEach(function(en){if(en.isIntersecting){var t=en.target;t.style.transitionDelay=(k++*90)+'ms';t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay='';},1500);}});
 },{threshold:0.25});
 items.forEach(function(el){io.observe(el);});
 }else{
@@ -15,7 +16,7 @@ items.forEach(function(el){el.classList.add('in');});
 }
 //12012026 start pat Patrick Sacramento
 document.querySelectorAll('[data-count]').forEach(function(el){
-if(calm||!seen)return;
+if(calm||!seen||root.dataset.fx==='off')return;
 var end=+el.dataset.count;
 el.textContent='0';
 var co=new IntersectionObserver(function(list){
@@ -65,18 +66,5 @@ var dx=e.clientX-(b.left+b.width/2);
 var dy=e.clientY-(b.top+b.height/2);
 mag.style.transform=Math.hypot(dx,dy)<150?'translate('+dx*0.25+'px,'+dy*0.25+'px)':'';
 },{passive:true});
-}
-//12012026 start pat Patrick Sacramento
-if(!calm){
-document.querySelectorAll('.card').forEach(function(c){
-c.addEventListener('pointermove',function(e){
-if(e.pointerType==='touch'||root.dataset.fx==='off')return;
-var b=c.getBoundingClientRect();
-var x=(e.clientX-b.left)/b.width-0.5;
-var y=(e.clientY-b.top)/b.height-0.5;
-c.style.transform='perspective(800px) rotateX('+(-y*6)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)';
-});
-c.addEventListener('pointerleave',function(){c.style.transform='';});
-});
 }
 })();

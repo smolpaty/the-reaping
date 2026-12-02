@@ -1,19 +1,6 @@
 //12012026 start pat Patrick Sacramento
 (function(){
 var root=document.documentElement;
-var tbtn=document.getElementById('theme-btn');
-//12022026 start pat Patrick Sacramento
-function label(){var lt=root.dataset.theme==='light';tbtn.setAttribute('aria-label',lt?'Switch to dark mode':'Switch to light mode');var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',lt?'#f3ecdf':'#000000');}
-label();
-tbtn.addEventListener('click',function(){
-var next=root.dataset.theme==='light'?'dark':'light';
-root.classList.add('theme-anim');
-tbtn.classList.add('spin');
-root.dataset.theme=next;
-try{localStorage.setItem('theme',next);}catch(e){}
-label();
-setTimeout(function(){root.classList.remove('theme-anim');tbtn.classList.remove('spin');},500);
-});
 //12012026 start pat Patrick Sacramento
 var mbtn=document.getElementById('menu-btn');
 var menu=document.getElementById('menu');
@@ -32,23 +19,44 @@ if(bar){
 var cards=[].slice.call(document.querySelectorAll('.card'));
 var btns=bar.querySelectorAll('button');
 var out=document.getElementById('count');
+var q=document.getElementById('q'),cur='all';
+function apply(){
+var t=q?q.value.trim().toLowerCase():'',n=0;
+cards.forEach(function(c){
+var was=c.hidden,show=(cur==='all'||c.dataset.year===cur)&&(!t||c.querySelector('.ctext').textContent.toLowerCase().indexOf(t)>-1);
+c.hidden=!show;
+if(show){n++;if(was){c.style.animation='none';void c.offsetWidth;c.style.animation='';}}
+});
+out.textContent='Showing '+n+' of '+cards.length+' files';
+}
 bar.addEventListener('click',function(e){
 var b=e.target.closest('button');
 if(!b)return;
-var f=b.dataset.filter,n=0;
+cur=b.dataset.filter;
 btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-cards.forEach(function(c){var show=f==='all'||c.dataset.year===f;c.hidden=!show;if(show)n++;});
-out.textContent='Showing '+n+' of '+cards.length+' files';
+apply();
 });
+if(q)q.addEventListener('input',apply);
 }
 //12012026 start pat Patrick Sacramento
 var tt=document.getElementById('to-top');
-window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600);},{passive:true});
+//12022026 start pat Patrick Sacramento
+var ft=document.querySelector('footer');
+window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600&&ft.getBoundingClientRect().top>window.innerHeight);},{passive:true});
 tt.addEventListener('click',function(){window.scrollTo({top:0});});
 //12012026 start pat Patrick Sacramento
 document.querySelectorAll('.cue').forEach(function(el){
 ['pointerenter','focus','click'].forEach(function(ev){el.addEventListener(ev,function(){el.classList.add('seen');},{once:true});});
 });
+//12022026 start pat Patrick Sacramento
+var bk=document.getElementById('back');
+if(bk){
+bk.addEventListener('click',function(e){
+var a=document.createElement('a');
+a.href=document.referrer;
+if(document.referrer&&a.origin===location.origin&&(a.pathname==='/'||/\/(index|journey)(\.html)?$/.test(a.pathname))){e.preventDefault();history.back();}
+});
+}
 //12012026 start pat Patrick Sacramento
 var fbtn=document.getElementById('fx-btn');
 function fxLabel(){var off=root.dataset.fx==='off';fbtn.textContent='Effects: '+(off?'off':'on');fbtn.setAttribute('aria-pressed',off?'false':'true');}
@@ -67,10 +75,13 @@ if(document.getElementById('progress')&&list.indexOf(here)<0){
 list.push(here);
 try{localStorage.setItem('read',JSON.stringify(list));}catch(e){}
 }
-document.querySelectorAll('.card').forEach(function(c){
-var l=c.querySelector('.more');
+document.querySelectorAll('.card,.node').forEach(function(c){
+var l=c.matches('a')?c:c.querySelector('.more');
 if(l&&list.indexOf(l.getAttribute('href').split('/').pop())>-1)c.classList.add('done');
 });
+//12022026 start pat Patrick Sacramento
+var rc=document.getElementById('readcount');
+if(rc)rc.textContent=document.querySelectorAll('.rows .card.done').length+' of 8 read';
 //12022026 start pat Patrick Sacramento
 document.querySelectorAll('.copy-btn').forEach(function(b){
 b.addEventListener('click',function(){
@@ -116,7 +127,7 @@ if(a.pathname===location.pathname)return;
 if(calm||root.dataset.fx==='off')return;
 e.preventDefault();
 root.classList.add('leaving');
-setTimeout(function(){location.href=a.href;},220);
+setTimeout(function(){location.href=a.href;},160);
 });
 window.addEventListener('pageshow',function(){
 root.classList.remove('leaving');

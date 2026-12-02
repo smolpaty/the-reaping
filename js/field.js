@@ -11,12 +11,11 @@ function colors(){
 var c=getComputedStyle(root).getPropertyValue('--accent').trim();
 var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);
 if(m)rgb=[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)];
-var light=root.dataset.theme==='light';
-baseA=light?0.12:0.07;
-maxA=light?0.45:0.8;
+baseA=0.07;
+maxA=0.8;
 }
 function size(){
-var dpr=Math.min(window.devicePixelRatio||1,2);
+var dpr=Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.5:2);
 W=window.innerWidth;
 H=window.innerHeight;
 cv.width=W*dpr;
@@ -37,6 +36,7 @@ for(var k=1;k<6;k++)ctx.lineTo(x+ox[k],y+oy[k]);
 ctx.closePath();
 }
 function frame(now){
+if(W<700&&now-last<33){requestAnimationFrame(frame);return;}
 var dt=Math.min(now-last,50);
 last=now;
 var i,j,c,d,v,busy=false;
@@ -88,7 +88,7 @@ colors();
 size();
 wake();
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();wake();},150);});
-new MutationObserver(function(){colors();wake();}).observe(root,{attributes:true,attributeFilter:['data-theme','data-fx']});
+new MutationObserver(function(){colors();wake();}).observe(root,{attributes:true,attributeFilter:['data-fx']});
 if(!calm){
 window.addEventListener('pointermove',function(e){
 if(e.pointerType==='touch')return;
