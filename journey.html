@@ -5,18 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Journey | The Reaping</title>
-<meta name="description" content="Every post from first year to OJT.">
+<meta name="description" content="Every post from first year to OJT. Each file is one year of school or one part of my OJT.">
 <link rel="canonical" href="https://the-reaping.netlify.app/journey.html">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Journey | The Reaping">
-<meta property="og:description" content="Every post from first year to OJT.">
+<meta property="og:description" content="Every post from first year to OJT. Each file is one year of school or one part of my OJT.">
 <meta property="og:url" content="https://the-reaping.netlify.app/journey.html">
 <meta property="og:image" content="https://the-reaping.netlify.app/og.png">
 <meta property="og:image:alt" content="The Reaping, a computer science journey blog by Patrick Sacramento">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;if(localStorage.getItem("fx")==="off")d.dataset.fx="off"}catch(e){}</script>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--12022026 start pat Patrick Sacramento--><script>document.documentElement.classList.add("js")</script>
+<script>try{if(localStorage.getItem("fx")==="off")document.documentElement.dataset.fx="off"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syncopate:wght@700&display=swap">
@@ -35,7 +37,6 @@
 <button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg></button>
 <!--12022026 start pat Patrick Sacramento topnav--><nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="journey.html" aria-current="page">Journey</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 <a class="brand" href="index.html"><svg width="18" height="22" viewBox="0 0 28 34" aria-hidden="true" focusable="false"><path d="M14 0C16 8 24 12 24 21a10 10 0 0 1-20 0c0-5 3-7 5-10 1 3 2 4 4 4C13 10 12 5 14 0Z" fill="#ff6a1a"/></svg>THE REAPING</a>
-<button class="icon-btn" id="theme-btn" aria-label="Switch to light mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
 <button class="icon-btn close" id="menu-close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -44,17 +45,19 @@
 <main id="main">
 <!--12012026 start pat Patrick Sacramento journey-->
 <section class="page">
-<div class="panel">
 <h1>The Journey</h1>
-<p class="lead">Pick a district on the map, or filter the files below.</p>
+<p class="lead">Each file is one year of school or one part of my OJT. Pick a district on the map, or search and filter the files below.</p>
 <div class="map">
-<a class="node" href="posts/year1.html"><div class="hex"><b>1</b></div>Year 1</a>
-<a class="node" href="posts/year2.html"><div class="hex"><b>2</b></div>Year 2</a>
-<a class="node" href="posts/year3.html"><div class="hex"><b>3</b></div>Year 3</a>
-<a class="node" href="posts/year4.html"><div class="hex"><b>4</b></div>Year 4</a>
-<a class="node arena" href="posts/ojt1.html"><div class="hex"><b>A</b></div>The Arena</a>
+<a class="node" href="posts/year1.html"><div class="hex"><b>1</b></div>Year 1<span class="tip" aria-hidden="true"><b>First Steps in Java</b>Java, HTML, CSS, JS</span></a>
+<a class="node" href="posts/year2.html"><div class="hex"><b>2</b></div>Year 2<span class="tip" aria-hidden="true"><b>Thinking Like a Programmer</b>C, VB, Python, MySQL</span></a>
+<a class="node" href="posts/year3.html"><div class="hex"><b>3</b></div>Year 3<span class="tip" aria-hidden="true"><b>Building for the Web</b>PHP, Laravel, Tailwind</span></a>
+<a class="node" href="posts/year4.html"><div class="hex"><b>4</b></div>Year 4<span class="tip" aria-hidden="true"><b>Sharpening the Craft</b>Laravel, MySQL, Tailwind</span></a>
+<a class="node arena" href="posts/ojt1.html"><div class="hex"><b>A</b></div>The Arena<span class="tip" aria-hidden="true"><b>Entering the Arena</b>XAMPP, VS Code, Laravel</span></a>
 </div>
-</div>
+<!--12022026 start pat Patrick Sacramento-->
+<p class="readcount" id="readcount" aria-live="polite">0 of 8 read</p>
+<!--12022026 start pat Patrick Sacramento-->
+<div class="search"><label for="q">Search the files</label><input id="q" type="search" placeholder="Title or tool, for example Laravel" autocomplete="off"></div>
 <div class="filters" role="group" aria-label="Filter by year">
 <button data-filter="all" aria-pressed="true">All</button>
 <button data-filter="1" aria-pressed="false">Year 1</button>
@@ -64,22 +67,22 @@
 <button data-filter="ojt" aria-pressed="false">OJT</button>
 </div>
 <p class="count" id="count" aria-live="polite">Showing 8 of 8 files</p>
-<div class="grid">
-<article class="card" data-year="1" style="--i:0"><div class="top"><div class="hex"><b>1</b></div><span class="status">Survived</span></div><p class="tag">District 1 / Year 1</p><h2>First Steps in Java</h2><p>Java, object-oriented programming and the basics of HTML, CSS and JavaScript.</p><p class="weapons"><b>Weapons</b>Java, HTML, CSS, JS</p><a class="more" href="posts/year1.html">Read the file</a></article>
-<article class="card" data-year="2" style="--i:1"><div class="top"><div class="hex"><b>2</b></div><span class="status">Survived</span></div><p class="tag">District 2 / Year 2</p><h2>Thinking Like a Programmer</h2><p>C, Visual Basic, data structures, Python, MySQL, networking and operating systems.</p><p class="weapons"><b>Weapons</b>C, VB, Python, MySQL</p><a class="more" href="posts/year2.html">Read the file</a></article>
-<article class="card" data-year="3" style="--i:2"><div class="top"><div class="hex"><b>3</b></div><span class="status">Survived</span></div><p class="tag">District 3 / Year 3</p><h2>Building for the Web</h2><p>PHP, Laravel and Tailwind CSS, learned mostly on my own.</p><p class="weapons"><b>Weapons</b>PHP, Laravel, Tailwind</p><a class="more" href="posts/year3.html">Read the file</a></article>
-<article class="card" data-year="4" style="--i:3"><div class="top"><div class="hex"><b>4</b></div><span class="status">Survived</span></div><p class="tag">District 4 / Year 4</p><h2>Sharpening the Craft</h2><p>Larger practice builds with Laravel, MySQL and Tailwind to prepare for OJT.</p><p class="weapons"><b>Weapons</b>Laravel, MySQL, Tailwind</p><a class="more" href="posts/year4.html">Read the file</a></article>
-<article class="card ojt" data-year="ojt" style="--i:4"><div class="top"><div class="hex"><b>A1</b></div><span class="status">Survived</span></div><p class="tag">The Arena / OJT 1</p><h2>Entering the Arena</h2><p>Orientation, environment setup and a five-module practice project.</p><p class="weapons"><b>Weapons</b>XAMPP, VS Code, Laravel</p><a class="more" href="posts/ojt1.html">Read the file</a></article>
-<article class="card ojt" data-year="ojt" style="--i:5"><div class="top"><div class="hex"><b>A2</b></div><span class="status">Survived</span></div><p class="tag">The Arena / OJT 2</p><h2>The Financial Report</h2><p>Building the sales and summary report with a partner, owning the UI and UX.</p><p class="weapons"><b>Weapons</b>PHP, MySQL, CSS</p><a class="more" href="posts/ojt2.html">Read the file</a></article>
-<article class="card ojt" data-year="ojt" style="--i:6"><div class="top"><div class="hex"><b>A3</b></div><span class="status">Survived</span></div><p class="tag">The Arena / OJT 3</p><h2>The Booking System</h2><p>Four user roles, testing each role myself, and making it work on mobile.</p><p class="weapons"><b>Weapons</b>Laravel, Blade, JS</p><a class="more" href="posts/ojt3.html">Read the file</a></article>
-<article class="card final" data-year="ojt" style="--i:7"><div class="top"><div class="hex"><b>V</b></div><span class="status">Victor</span></div><p class="tag">Final reflection</p><h2>The Victor's Tour</h2><p>What the whole journey taught me, and where I go next.</p><p class="weapons"><b>Weapons</b>Everything above</p><a class="more" href="posts/reflection.html">Read the file</a></article>
+<div class="rows">
+<article class="card" data-year="1" style="--i:0"><span class="cnum" aria-hidden="true">1</span><div class="ctext"><p class="tag">District 1 / Year 1<span class="status"></span></p><h2>First Steps in Java</h2><p>Java, object-oriented programming and the basics of HTML, CSS and JavaScript.</p><p class="weapons"><b>Weapons</b>Java, HTML, CSS, JS</p></div><a class="round more" href="posts/year1.html">Read the file</a></article>
+<article class="card" data-year="2" style="--i:1"><span class="cnum" aria-hidden="true">2</span><div class="ctext"><p class="tag">District 2 / Year 2<span class="status"></span></p><h2>Thinking Like a Programmer</h2><p>C, Visual Basic, data structures, Python, MySQL, networking and operating systems.</p><p class="weapons"><b>Weapons</b>C, VB, Python, MySQL</p></div><a class="round more" href="posts/year2.html">Read the file</a></article>
+<article class="card" data-year="3" style="--i:2"><span class="cnum" aria-hidden="true">3</span><div class="ctext"><p class="tag">District 3 / Year 3<span class="status"></span></p><h2>Building for the Web</h2><p>PHP, Laravel and Tailwind CSS, learned mostly on my own.</p><p class="weapons"><b>Weapons</b>PHP, Laravel, Tailwind</p></div><a class="round more" href="posts/year3.html">Read the file</a></article>
+<article class="card" data-year="4" style="--i:3"><span class="cnum" aria-hidden="true">4</span><div class="ctext"><p class="tag">District 4 / Year 4<span class="status"></span></p><h2>Sharpening the Craft</h2><p>Larger practice builds with Laravel, MySQL and Tailwind to prepare for OJT.</p><p class="weapons"><b>Weapons</b>Laravel, MySQL, Tailwind</p></div><a class="round more" href="posts/year4.html">Read the file</a></article>
+<article class="card ojt" data-year="ojt" style="--i:4"><span class="cnum" aria-hidden="true">A1</span><div class="ctext"><p class="tag">The Arena / OJT 1<span class="status"></span></p><h2>Entering the Arena</h2><p>Orientation, environment setup and a five-module practice project.</p><p class="weapons"><b>Weapons</b>XAMPP, VS Code, Laravel</p></div><a class="round more" href="posts/ojt1.html">Read the file</a></article>
+<article class="card ojt" data-year="ojt" style="--i:5"><span class="cnum" aria-hidden="true">A2</span><div class="ctext"><p class="tag">The Arena / OJT 2<span class="status"></span></p><h2>The Financial Report</h2><p>Building the sales and summary report with a partner, owning the UI and UX.</p><p class="weapons"><b>Weapons</b>PHP, MySQL, CSS</p></div><a class="round more" href="posts/ojt2.html">Read the file</a></article>
+<article class="card ojt" data-year="ojt" style="--i:6"><span class="cnum" aria-hidden="true">A3</span><div class="ctext"><p class="tag">The Arena / OJT 3<span class="status"></span></p><h2>The Booking System</h2><p>Four user roles, testing each role myself, and making it work on mobile.</p><p class="weapons"><b>Weapons</b>Laravel, Blade, JS</p></div><a class="round more" href="posts/ojt3.html">Read the file</a></article>
+<article class="card final" data-year="ojt" style="--i:7"><span class="cnum" aria-hidden="true">V</span><div class="ctext"><p class="tag">Final reflection<span class="status">Victor</span></p><h2>The Victor's Tour</h2><p>What the whole journey taught me, and where I go next.</p><p class="weapons"><b>Weapons</b>Everything above</p></div><a class="round more" href="posts/reflection.html">Read the file</a></article>
 </div>
 </section>
 </main>
 <!--12012026 start pat Patrick Sacramento footer-->
 <footer>
 <!--12022026 start pat Patrick Sacramento footer links--><span>&copy; 2026 Patrick Sacramento / BS Computer Science</span>
-<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="journey.html">Journey</a><a href="about.html">About</a><a href="https://github.com/smolpaty">GitHub</a><a href="contact.html">Contact</a></div>
+<div><button class="fx-btn" id="fx-btn" aria-pressed="true">Effects: on</button><a href="https://github.com/smolpaty">GitHub</a><a href="contact.html">Contact</a></div>
 </footer>
 <button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
