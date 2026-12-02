@@ -1,6 +1,6 @@
 /*12012026 start pat Patrick Sacramento*/
 html{scroll-behavior:smooth}
-.icon-btn,.round,.btn,.filters button,.card,.node,.top-btn,.menu,.more,.pg,.hex,.copy-btn,.fx-btn,.rail i,.hex b,.form input,.form textarea,footer a,.panel p a,.chips li{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .2s,opacity .3s,visibility .3s,background-size .3s}
+.icon-btn,.round,.btn,.filters button,.card,.node,.top-btn,.menu,.more,.pg,.hex,.copy-btn,.fx-btn,.rail i,.hex b,.form input,.form textarea,footer a,.panel p a,.strip li{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .2s,opacity .3s,visibility .3s,background-size .3s}
 .menu nav a{opacity:0;transform:translateY(14px);transition:opacity .4s var(--d,0s),transform .4s var(--d,0s),color .25s}
 .menu.open nav a{opacity:1;transform:none}
 .menu nav a:nth-child(1){--d:.08s}.menu nav a:nth-child(2){--d:.14s}.menu nav a:nth-child(3){--d:.2s}.menu nav a:nth-child(4){--d:.26s}
@@ -21,7 +21,6 @@ html{scroll-behavior:smooth}
 @keyframes breathe{0%,100%{box-shadow:0 0 12px var(--glow)}50%{box-shadow:0 0 40px var(--accent)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes turn{to{transform:rotate(180deg)}}
-@keyframes pop{from{opacity:0;transform:scale(.85)}}
 main{animation:enter .5s ease both}
 h1{animation:rise .8s .1s both}
 .wordmark{animation:rise .8s .1s both,shine 6s ease-in-out 2s infinite}
@@ -42,13 +41,11 @@ h1{animation:rise .8s .1s both}
 .js .num.reveal.in,.js .district.flip .num.reveal.in{opacity:1;transform:none}
 .reveal h2::after{content:"";display:block;height:2px;width:0;background:var(--accent);margin-top:10px;transition:width .9s .3s}
 .reveal.in h2::after{width:56px}
-.js .chips li{opacity:0}
-.js .chips.in li{opacity:1;animation:pop .45s calc(var(--i,0)*45ms) both}
 html.theme-anim,html.theme-anim *{transition:background-color .35s,color .35s,border-color .35s!important}
 html.leaving main{opacity:0;transition:opacity .22s}
 @media(max-width:900px){.js .num.reveal.in{opacity:.6}}
 html[data-fx="off"] *,html[data-fx="off"] *::before,html[data-fx="off"] *::after{animation:none!important;transition:none!important}
-html[data-fx="off"] .reveal,html[data-fx="off"] .num.reveal,html[data-fx="off"] .chips li{opacity:1!important;transform:none!important}
+html[data-fx="off"] .reveal,html[data-fx="off"] .num.reveal{opacity:1!important;transform:none!important}
 html[data-fx="off"] .reveal h2::after{width:56px}
 html[data-fx="off"] .hexo polygon{stroke-dashoffset:0}
 html[data-fx="off"] .map::after{transform:scaleX(1)}
@@ -56,9 +53,16 @@ html[data-fx="off"] #field{display:none}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
-.js .reveal,.js .num.reveal,.js .chips li{opacity:1;transform:none}
+.js .reveal,.js .num.reveal{opacity:1;transform:none}
 .reveal h2::after{width:56px}
 .hexo polygon{stroke-dashoffset:0}
 .map::after{transform:scaleX(1)}
 .cue{box-shadow:0 0 0 4px var(--glow),0 0 24px var(--glow)}
 }
+/*12022026 start pat Patrick Sacramento*/
+@keyframes slide{to{transform:translateX(-50%)}}
+.track{animation:slide 32s linear infinite}
+.strip.right .track{animation-direction:reverse}
+.strip:hover .track,.strip:focus-visible .track{animation-play-state:paused}
+html[data-fx="off"] .strip{-webkit-mask-image:none;mask-image:none}html[data-fx="off"] .track{width:auto}html[data-fx="off"] .track ul{flex-wrap:wrap}html[data-fx="off"] .track ul[aria-hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.strip{-webkit-mask-image:none;mask-image:none}.track{width:auto}.track ul{flex-wrap:wrap}.track ul[aria-hidden]{display:none}}
