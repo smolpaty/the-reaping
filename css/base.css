@@ -1,6 +1,6 @@
 /*12012026 start pat Patrick Sacramento*/
-:root{--bg:#000;--bg2:#0e0d0b;--fg:#f2efe8;--muted:#a8a39a;--line:#3f3a31;--g1:#f6dc8f;--g2:#e0b13c;--g3:#a87a12;--accent:#e0b13c;--on-accent:#000;--ember:#ff6a1a;--on-ember:#000;--display:'Syncopate',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
-:root[data-theme="light"]{--bg:#f3ecdf;--bg2:#eae1d0;--fg:#1a1613;--muted:#554e45;--line:#c4b9a3;--g1:#8a5f00;--g2:#6e4a00;--g3:#8a5f00;--accent:#8a5f00;--on-accent:#fff;--ember:#b3420a;--on-ember:#fff}
+:root{--bg:#000;--bg2:#0e0d0b;--fg:#f2efe8;--muted:#a8a39a;--line:#3f3a31;--g1:#f6dc8f;--g2:#e0b13c;--g3:#a87a12;--accent:#e0b13c;--on-accent:#000;--glow:rgba(224,177,60,.18);--ember:#ff6a1a;--on-ember:#000;--display:'Syncopate',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
+:root[data-theme="light"]{--bg:#f3ecdf;--bg2:#eae1d0;--fg:#1a1613;--muted:#554e45;--line:#c4b9a3;--g1:#8a5f00;--g2:#6e4a00;--g3:#8a5f00;--accent:#8a5f00;--on-accent:#fff;--glow:rgba(138,95,0,.2);--ember:#b3420a;--on-ember:#fff}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--body);overflow-x:hidden}
@@ -13,3 +13,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .page{max-width:1100px;margin:0 auto;padding:120px var(--pad) 80px}
 .post{max-width:720px;margin:0 auto;padding:120px var(--pad) 80px}
 .lead{color:var(--muted);max-width:60ch}
+/*12012026 start pat Patrick Sacramento*/
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
