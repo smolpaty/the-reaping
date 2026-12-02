@@ -1,9 +1,8 @@
 /*12012026 start pat Patrick Sacramento*/
 /*12022026 start pat Patrick Sacramento*/
 :root{--pl:rgba(0,0,0,.45)}
-:root[data-theme="light"]{--pl:rgba(243,236,223,.55)}
 .bar{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad);background:linear-gradient(var(--bg) 35%,transparent)}
-#menu-btn,.topnav{justify-self:start}#theme-btn{justify-self:end}
+#menu-btn,.topnav{justify-self:start}
 .topnav{display:none;gap:4px}
 .topnav a{min-height:44px;display:inline-grid;align-items:center;padding:0 14px;font:700 .72rem var(--display);letter-spacing:.12em;text-decoration:none;color:var(--muted);border-bottom:1px solid transparent}
 .topnav a:hover,.topnav a:focus-visible,.topnav a[aria-current="page"]{color:var(--fg)}
@@ -22,9 +21,10 @@
 .round:active{transform:scale(.95)}
 .hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:90px var(--pad)}
 .hexo{position:absolute;left:50%;top:50%;width:min(78vmin,620px);transform:translate(-50%,-50%);color:var(--line)}
-.hero-in{position:relative;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.side{max-width:250px;font-size:.78rem;line-height:1.6;color:var(--muted);margin:0}
-.begin{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero-in{position:relative;width:100%;display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;align-items:center;gap:26px}
+.hero-in .wordmark{order:-1}
+.side{max-width:340px;font-size:.78rem;line-height:1.6;color:var(--muted);margin:0}
+.begin{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .wordmark{margin:0;font-size:clamp(1.2rem,4.6vw,3.6rem);letter-spacing:.06em;text-align:center;background:linear-gradient(100deg,transparent 40%,var(--shine) 50%,transparent 60%) no-repeat 150% 0/250% 100%,linear-gradient(100deg,var(--g1),var(--g2) 50%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .corner{position:absolute;bottom:22px;font-size:.7rem;color:var(--muted)}
 .corner.l{left:var(--pad)}.corner.r{right:var(--pad)}
@@ -40,7 +40,7 @@
 .district h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .district p{color:var(--muted)}
 .district .tag{color:var(--accent);font-size:.85rem;font-weight:600}
-.num{font:700 clamp(10rem,30vw,26rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--line);justify-self:center;user-select:none}
+.num{font:700 clamp(10rem,30vw,26rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--numline);justify-self:center;user-select:none}
 .facts{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;justify-content:start}
 .facts b{display:block;font:700 1.8rem/1.1 var(--display);color:var(--ember)}
 .facts span{font-size:.82rem;color:var(--muted)}
@@ -48,14 +48,14 @@
 .district.end .dtext{justify-self:center;display:flex;flex-direction:column;align-items:center}
 .panel{border:1px solid var(--edge);background:var(--panel);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:clamp(20px,4vw,40px)}
 .post .panel,.page .panel{position:relative;overflow:hidden;background:var(--pl);-webkit-backdrop-filter:none;backdrop-filter:none}
-.pnum{position:absolute;right:-.05em;top:-.08em;z-index:0;font:700 clamp(5rem,20vw,9rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;user-select:none}
+.pnum{position:absolute;right:-.05em;top:-.08em;z-index:0;font:700 clamp(5rem,20vw,9rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--numline);pointer-events:none;user-select:none}
 .post .panel>*:not(.pnum){position:relative;z-index:1}
 .map{position:relative;display:flex;justify-content:space-between;gap:8px;margin:32px 0 8px}
 .map::before,.map::after{content:"";position:absolute;left:10%;right:10%;top:calc(min(68px,15vw)*.574);height:1px}
 .map::before{background:var(--edge)}
 .map::after{background:var(--accent);transform:scaleX(0);transform-origin:left}
 .map.in::after{transform:scaleX(1)}
-.node{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;text-align:center;text-decoration:none;color:var(--muted)}
+.node{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;text-align:center;text-decoration:none;color:var(--muted)}
 .node .hex{width:min(68px,15vw);font-size:1.3rem}
 .node:hover,.node:focus-visible{color:var(--fg)}
 .hex{position:relative;width:46px;aspect-ratio:68/78;display:grid;place-items:center;background:var(--hx,var(--edge));color:var(--fg);font:700 1rem var(--display);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
@@ -96,7 +96,9 @@
 .pg small{display:block;color:var(--accent);font-size:.78rem}
 .pg span{font:700 .8rem var(--display);line-height:1.5}
 .pg.next{margin-left:auto;text-align:right}
-.pg.back{display:inline-block;flex:none;max-width:none;margin-bottom:24px}
+.pg.back{display:inline-block;flex:none;max-width:none}
+/*12022026 start pat Patrick Sacramento*/
+.topbtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .pg.back span{color:var(--accent)}
 .pg:hover,.pg:focus-visible{background:var(--glow);border-color:var(--accent);color:var(--accent)}
 .pg:hover small,.pg:focus-visible small{color:inherit}
@@ -158,3 +160,115 @@ footer a:hover,.panel p a:hover{background-size:100% 1px}
 .strip li{border:1px solid var(--edge);padding:6px 14px;font-size:.9rem;white-space:nowrap}
 .strip li:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:600px){.about-intro{grid-template-columns:1fr}.portrait{width:180px;height:180px}}
+
+/*12022026 start pat Patrick Sacramento*/
+.topbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
+.topbtns .pg{max-width:none;display:grid;place-items:center;text-align:center;padding:14px 10px}
+.topbtns .pg span{font-size:.72rem}
+.dlines{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px}
+.dlines li{display:grid;grid-template-columns:92px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:.88rem;color:var(--muted)}
+.dlines b{color:var(--accent);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.district .facts{margin-top:20px}
+.post{max-width:920px}
+.band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin:0 0 20px}
+.band h1{font-size:clamp(1.25rem,4.2vw,2.4rem);margin:0 0 .3em}
+.band .tag{color:var(--accent);font-weight:600;margin:0 0 6px}
+.band .pnum{position:static;font-size:clamp(3rem,14vw,9rem);line-height:1}
+.file .panel{padding-top:6px;padding-bottom:6px}
+.file section{display:grid;grid-template-columns:150px 1fr;column-gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+.file section:first-child{border-top:0}
+.file section h2{grid-column:1;grid-row:1/span 9;margin:0;font-size:.85rem;letter-spacing:.06em}
+.file section h2::after{display:none}
+.file section p{grid-column:2;margin:0 0 1em}
+.file section p:last-child{margin:0}
+.map{--hw:min(68px,15vw)}
+.map::before,.map::after{top:calc(var(--hw)*.574)}
+.node .hex{width:var(--hw)}
+.node.done .hex{--hxbg:var(--accent)}
+.node.done .hex b{color:var(--on-accent)}
+.map.mini{--hw:34px;max-width:240px;margin:0 0 24px}
+.map.mini .node{gap:0}
+.map.mini .hex{font-size:.8rem}
+.map.mini .node[aria-current]::after{content:"";width:20px;height:2px;background:var(--accent);margin-top:6px}
+.page .map{--hw:min(96px,16vw);margin:40px 0 28px}
+.page .node{font-size:.85rem}
+.page .node .hex{font-size:1.8rem}
+.rows{border-bottom:1px solid var(--line)}
+.rows .card{display:grid;grid-template-columns:clamp(110px,16vw,220px) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,40px);border:0;border-top:1px solid var(--line);background:none;padding:36px 0}
+.rows .card[hidden]{display:none}
+.rows .card:hover{transform:none;box-shadow:none}
+.card .cnum{font:700 clamp(3rem,8vw,6rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--numline);justify-self:center;user-select:none}
+.card:hover .cnum{-webkit-text-stroke-color:var(--accent)}
+.card .ctext{max-width:560px}
+.card .ctext h2{font-size:clamp(1.15rem,2.4vw,1.7rem)}
+.card .ctext p:last-child{margin:0}
+.card .tag .status{margin-left:12px;color:var(--muted);font-weight:400}
+.card.done .tag .status{color:var(--accent)}
+.card .round.more{display:grid;margin:0;padding:12px;color:var(--fg);text-decoration:none}
+.card:hover .round.more,.card .round.more:focus-visible{background:var(--glow);border-color:var(--accent);color:var(--accent);text-decoration:none}
+@media(max-width:700px){
+.file section{grid-template-columns:1fr}
+.file section h2{grid-row:auto;margin-bottom:8px}
+.file section p{grid-column:1}
+.rows .card{grid-template-columns:1fr;gap:14px;padding:30px 0}
+.card .cnum{justify-self:start;font-size:3.2rem}
+.card .round.more{justify-self:start}
+}
+
+/*12022026 start pat Patrick Sacramento*/
+.hint{display:none}
+.tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0}
+.tools li{border:1px solid var(--edge);padding:2px 10px;font-size:.78rem;color:var(--muted)}
+.card.done .status::before{content:"Read"}
+.notfound .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){
+.rail{display:flex;flex-direction:row;right:auto;left:50%;top:auto;bottom:8px;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid var(--line);border-radius:24px;padding:0 6px}
+.rail a::before{display:none}
+.hint{display:block;position:absolute;bottom:62px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top-btn{left:auto;right:var(--pad);bottom:70px;width:44px;height:44px}
+.district .round{margin-left:16px}
+.corner,.scrollcue{display:none}
+.home footer{padding-bottom:70px}
+}
+@media print{
+#field,.bar,.menu,.rail,.top-btn,.topbtns,.map,footer,.skip,.pager,.progress{display:none!important}
+body{background:#fff;color:#000}
+.panel{border:0;background:none}
+h1,h2,.band h1{color:#000;background:none;-webkit-text-fill-color:#000}
+.band .pnum{display:none}
+a{color:#000}
+}
+
+/*12022026 start pat Patrick Sacramento*/
+.file .panel{padding-left:48px}
+.file .panel::before{content:"";position:absolute;left:22px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.file .panel>section::before,.file .panel>.duo::before{content:"";position:absolute;left:-32px;top:28px;width:12px;height:14px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.file .panel>section:first-child p:first-of-type{font-size:1.15rem;line-height:1.6;color:var(--fg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.file .duo section{display:block;padding:18px;border:1px solid var(--edge);margin:0}
+.file .duo section h2{margin:0 0 8px}
+.file .duo section p{margin:0}
+.file .duo .ch{border-color:var(--ember)}
+.file .duo .ch h2{color:var(--ember)}
+.page .node{position:relative}
+.tip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:200px;background:var(--bg);border:1px solid var(--accent);padding:8px 12px;font-size:.78rem;line-height:1.4;color:var(--muted);text-align:left;z-index:5;pointer-events:none}
+.tip b{display:block;color:var(--fg);font-size:.82rem}
+@media(hover:hover){.page .node:hover .tip,.page .node:focus-visible .tip{display:block}}
+@media(max-width:700px){
+.file .panel{padding-left:36px}
+.file .panel::before{left:16px}
+.file .panel>section::before,.file .panel>.duo::before{left:-26px}
+.duo{grid-template-columns:1fr}
+}
+
+/*12022026 start pat Patrick Sacramento*/
+.aboutacts{display:flex;flex-wrap:wrap;gap:12px;padding-top:22px}
+.readcount{color:var(--muted);font-size:.85rem;margin:0 0 20px}
+
+/*12022026 start pat Patrick Sacramento*/
+.key{max-width:340px;font-size:.72rem;letter-spacing:.04em;color:var(--accent);margin:0}
+.search{display:none;gap:6px;margin:24px 0 0;max-width:420px;font-weight:600;font-size:.9rem}
+.js .search{display:grid}
+.search input{min-height:44px;padding:10px 12px;background:var(--bg2);color:var(--fg);border:1px solid var(--edge);border-radius:0;font:400 1rem var(--body)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.search+.filters{margin-top:16px}

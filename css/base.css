@@ -1,7 +1,6 @@
 /*12012026 start pat Patrick Sacramento*/
 @font-face{font-family:'Syncopate Fallback';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Bold');size-adjust:135%}
-:root{--bg:#000;--bg2:#0e0d0b;--fg:#f2efe8;--muted:#a8a39a;--line:#3f3a31;--edge:rgba(242,239,232,.35);--panel:rgba(0,0,0,.62);--shine:rgba(255,255,255,.85);--g1:#f6dc8f;--g2:#e0b13c;--g3:#a87a12;--accent:#e0b13c;--on-accent:#000;--glow:rgba(224,177,60,.18);--ember:#ff6a1a;--on-ember:#000;--display:'Syncopate','Syncopate Fallback',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
-:root[data-theme="light"]{--bg:#f3ecdf;--bg2:#eae1d0;--fg:#1a1613;--muted:#554e45;--line:#c4b9a3;--edge:rgba(26,22,19,.35);--panel:rgba(243,236,223,.74);--shine:rgba(255,255,255,.7);--g1:#8a5f00;--g2:#6e4a00;--g3:#8a5f00;--accent:#8a5f00;--on-accent:#fff;--glow:rgba(138,95,0,.2);--ember:#b3420a;--on-ember:#fff}
+:root{--bg:#000;--bg2:#0e0d0b;--fg:#f2efe8;--muted:#a8a39a;--line:#3f3a31;--edge:rgba(242,239,232,.35);--panel:rgba(0,0,0,.62);--shine:rgba(255,255,255,.85);--g1:#f6dc8f;--g2:#e0b13c;--g3:#a87a12;--accent:#e0b13c;--on-accent:#000;--glow:rgba(224,177,60,.18);--ember:#ff6a1a;--numline:rgba(242,239,232,.45);--on-ember:#000;--display:'Syncopate','Syncopate Fallback',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--body);overflow-x:hidden}
