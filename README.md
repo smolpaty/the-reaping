@@ -2,19 +2,26 @@
 
 A Hunger Games-inspired blog about my computer science journey, from first year to OJT. Built with plain HTML, CSS and JavaScript.
 
-Live site: [TODO add Netlify URL]
+Live site: https://the-reaping.netlify.app
 
 ## Features
 - Responsive layout for desktop and mobile
-- Dark and light mode toggle (saved in the browser)
-- Filter posts by year level
-- 8 posts: four year levels, three OJT posts and a final reflection
-- About and Contact pages (Contact form works through Netlify Forms)
+- Dark and light theme toggle with a smooth change (saved in the browser)
+- Full-screen menu that closes with the Esc key
+- Journey page with a map, a year filter and a post count
+- Reading time and a reading progress bar on every post
+- Back-to-top button, active menu link and a skip-to-content link
+- Contact form that works through Netlify Forms
+- Respects the reduced-motion setting
+
+## Posts
+Four year-level posts, three OJT posts and a final reflection.
 
 ## Folder structure
-- index.html, about.html, contact.html
+- index.html, journey.html, about.html, contact.html, thanks.html, 404.html
 - posts/ for the year, OJT and reflection posts
-- css/style.css and js/main.js
+- css/base.css (variables, reset), css/components.css (layout and parts), css/motion.css (transitions)
+- js/main.js (theme, menu, filter, back-to-top), js/motion.js (reveal, counter, reading progress)
 
 ## Run locally
 Open index.html in a browser. No build step is needed.
