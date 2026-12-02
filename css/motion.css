@@ -1,6 +1,6 @@
 /*12012026 start pat Patrick Sacramento*/
 html{scroll-behavior:smooth}
-.icon-btn,.round,.btn,.filters button,.card,.node,.top-btn,.menu,.more,.pg,.hex,.copy,.fx-btn,.rail i,.hex b,.form input,.form textarea,footer a,.panel p a,.chips li{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .2s,opacity .3s,visibility .3s,background-size .3s}
+.icon-btn,.round,.btn,.filters button,.card,.node,.top-btn,.menu,.more,.pg,.hex,.copy-btn,.fx-btn,.rail i,.hex b,.form input,.form textarea,footer a,.panel p a,.chips li{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,transform .2s,opacity .3s,visibility .3s,background-size .3s}
 .menu nav a{opacity:0;transform:translateY(14px);transition:opacity .4s var(--d,0s),transform .4s var(--d,0s),color .25s}
 .menu.open nav a{opacity:1;transform:none}
 .menu nav a:nth-child(1){--d:.08s}.menu nav a:nth-child(2){--d:.14s}.menu nav a:nth-child(3){--d:.2s}.menu nav a:nth-child(4){--d:.26s}
@@ -19,7 +19,6 @@ html{scroll-behavior:smooth}
 @keyframes fadein{from{opacity:0;transform:translateY(16px)}}
 @keyframes shine{0%{background-position:150% 0,0 0}45%,100%{background-position:-50% 0,0 0}}
 @keyframes breathe{0%,100%{box-shadow:0 0 12px var(--glow)}50%{box-shadow:0 0 40px var(--accent)}}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes turn{to{transform:rotate(180deg)}}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
@@ -28,7 +27,6 @@ h1{animation:rise .8s .1s both}
 .wordmark{animation:rise .8s .1s both,shine 6s ease-in-out 2s infinite}
 .side{animation:enter 1s .5s both}
 .begin{animation:enter 1s .9s both}
-.hint{animation:nudge 1.6s ease-in-out 1.6s infinite}
 .hexo polygon{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease .2s forwards}
 .card{animation:fadein .5s calc(var(--i,0)*40ms) both}
 .cue{animation:breathe 3s ease-in-out infinite}
