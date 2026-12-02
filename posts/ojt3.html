@@ -22,10 +22,12 @@
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/main.js" defer></script>
 <script src="../js/motion.js" defer></script>
+<script src="../js/field.js" defer></script>
 </head>
 <body>
 <!--12012026 start pat Patrick Sacramento header-->
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
 <header class="bar">
 <button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg></button>
 <a class="brand" href="../index.html"><svg width="18" height="22" viewBox="0 0 28 34" aria-hidden="true" focusable="false"><path d="M14 0C16 8 24 12 24 21a10 10 0 0 1-20 0c0-5 3-7 5-10 1 3 2 4 4 4C13 10 12 5 14 0Z" fill="#ff6a1a"/></svg>THE REAPING</a>
@@ -39,18 +41,24 @@
 <!--12012026 start pat Patrick Sacramento post-->
 <div class="progress" id="progress" aria-hidden="true"></div>
 <article class="post">
-<a class="back" href="../journey.html">&larr; Back to the files</a>
+<a class="back" href="../journey.html">Back to the files</a>
 <p class="tag">The Arena / OJT 3</p>
 <h1>The Booking System</h1>
 <p class="meta" id="readtime"></p>
+<section class="reveal">
 <h2>What I did</h2>
 <p>From the ninth to the fifteenth week I built a booking system with four roles: patient, secretary, doctor and admin. I tested every role myself to experience the system as a user, and added a migration for new booking fields such as the booking type and queue number.</p>
 <p>I added loaders, search, empty states and toast messages, and improved the scheduling calendar, payment proof upload and review, the notification bell, transaction history and patient receipts. In the last weeks I optimized my JavaScript and CSS, synchronized the interface across all roles, fixed bugs reported by testers, made the site responsive for mobile, checked light and dark modes, and ran a regression test.</p>
+</section>
+<section class="reveal">
 <h2>Challenges</h2>
 <p>Keeping the interface consistent across four roles and on mobile.</p>
+</section>
+<section class="reveal">
 <h2>Lessons learned</h2>
 <p>Test as each user, and fix tester bugs right away.</p>
-<div class="pager"><a href="ojt2.html">&larr; The Financial Report</a><a href="reflection.html">The Victor's Tour &rarr;</a></div>
+</section>
+<nav class="pager" aria-label="More files"><a class="pg prev" href="ojt2.html"><small>Previous file</small><span>The Financial Report</span></a><a class="pg next" href="reflection.html"><small>Next file</small><span>The Victor's Tour</span></a></nav>
 </article>
 </main>
 <!--12012026 start pat Patrick Sacramento footer-->
@@ -58,6 +66,6 @@
 <span>2026 Patrick Sacramento / BS Computer Science</span>
 <div><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
 </footer>
-<button class="top-btn" id="to-top" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
 </html>

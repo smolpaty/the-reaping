@@ -22,10 +22,12 @@
 <link rel="stylesheet" href="../css/motion.css">
 <script src="../js/main.js" defer></script>
 <script src="../js/motion.js" defer></script>
+<script src="../js/field.js" defer></script>
 </head>
 <body>
 <!--12012026 start pat Patrick Sacramento header-->
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
 <header class="bar">
 <button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg></button>
 <a class="brand" href="../index.html"><svg width="18" height="22" viewBox="0 0 28 34" aria-hidden="true" focusable="false"><path d="M14 0C16 8 24 12 24 21a10 10 0 0 1-20 0c0-5 3-7 5-10 1 3 2 4 4 4C13 10 12 5 14 0Z" fill="#ff6a1a"/></svg>THE REAPING</a>
@@ -39,19 +41,27 @@
 <!--12012026 start pat Patrick Sacramento post-->
 <div class="progress" id="progress" aria-hidden="true"></div>
 <article class="post">
-<a class="back" href="../journey.html">&larr; Back to the files</a>
+<a class="back" href="../journey.html">Back to the files</a>
 <p class="tag">District 1 / Year 1</p>
 <h1>First Steps in Java</h1>
 <p class="meta" id="readtime"></p>
+<section class="reveal">
 <h2>Subjects</h2>
 <p>Java and object-oriented programming, plus the basics of HTML, CSS and JavaScript.</p>
+</section>
+<section class="reveal">
 <h2>Projects</h2>
 <p>Small Java console programs from class, such as a calculator and a grade computation program.</p>
+</section>
+<section class="reveal">
 <h2>Challenges</h2>
 <p>Understanding OOP ideas and reading error messages.</p>
+</section>
+<section class="reveal">
 <h2>Lessons learned</h2>
 <p>Practice a little every day. Debugging is part of coding.</p>
-<div class="pager"><span></span><a href="year2.html">Thinking Like a Programmer &rarr;</a></div>
+</section>
+<nav class="pager" aria-label="More files"><a class="pg next" href="year2.html"><small>Next file</small><span>Thinking Like a Programmer</span></a></nav>
 </article>
 </main>
 <!--12012026 start pat Patrick Sacramento footer-->
@@ -59,6 +69,6 @@
 <span>2026 Patrick Sacramento / BS Computer Science</span>
 <div><a href="https://github.com/smolpaty">GitHub</a><a href="../contact.html">Contact</a></div>
 </footer>
-<button class="top-btn" id="to-top" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button class="top-btn" id="to-top" aria-label="Back to top">Top</button>
 </body>
 </html>
