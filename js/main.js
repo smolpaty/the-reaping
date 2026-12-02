@@ -70,8 +70,8 @@ document.querySelectorAll('.card').forEach(function(c){
 var l=c.querySelector('.more');
 if(l&&list.indexOf(l.getAttribute('href').split('/').pop())>-1)c.classList.add('done');
 });
-//12012026 start pat Patrick Sacramento
-document.querySelectorAll('.copy').forEach(function(b){
+//12022026 start pat Patrick Sacramento
+document.querySelectorAll('.copy-btn').forEach(function(b){
 b.addEventListener('click',function(){
 var old=b.textContent;
 function show(t){b.textContent=t;setTimeout(function(){b.textContent=old;},2000);}
