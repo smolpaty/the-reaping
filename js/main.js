@@ -43,4 +43,8 @@ out.textContent='Showing '+n+' of '+cards.length+' files';
 var tt=document.getElementById('to-top');
 window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600);},{passive:true});
 tt.addEventListener('click',function(){window.scrollTo({top:0});});
+//12012026 start pat Patrick Sacramento
+document.querySelectorAll('.cue').forEach(function(el){
+['pointerenter','focus','click'].forEach(function(ev){el.addEventListener(ev,function(){el.classList.add('seen');},{once:true});});
+});
 })();

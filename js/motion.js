@@ -41,4 +41,17 @@ var h=document.documentElement.scrollHeight-window.innerHeight;
 bar.style.transform='scaleX('+(h>0?Math.min(window.scrollY/h,1):0)+')';
 },{passive:true});
 }
+//12012026 start pat Patrick Sacramento
+var rail=document.querySelectorAll('.rail a');
+if(rail.length&&seen){
+var so=new IntersectionObserver(function(list){
+list.forEach(function(en){
+if(!en.isIntersecting)return;
+rail.forEach(function(a){
+if(en.target.id&&a.getAttribute('href')==='#'+en.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+});
+});
+},{threshold:0.5});
+document.querySelectorAll('.hero,.district').forEach(function(s){so.observe(s);});
+}
 })();
